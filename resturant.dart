@@ -72,12 +72,15 @@ class Order {
   // Remove Item Method
   void removeItem(String name) {
     bool found = false;
+    // make the input lower case and remove spaces for beter comparism
+    String searchName = name.trim().toLowerCase();
     // looping through the items bought to find the specific one to remove.
     for (int i = 0; i < _items.length; i++) {
-      if (_items[i].name.toLowerCase() == name.toLowerCase()) {
+      if (_items[i].name.toLowerCase() == searchName) {
+        String removedItem = _items[i].name;
         _total -= _items[i].price;
         _items.removeAt(i);
-        print('Removed ${_items[i].name}.');
+        print('Removed $removedItem.');
         found = true;
         break;
       }
